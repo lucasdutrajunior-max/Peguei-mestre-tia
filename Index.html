@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro Forte e Futuro Sustentável - Jogo do Equilíbrio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🌱 Agro Forte & Futuro Sustentável</h1>
+        <p>Trabalho do Agrinho: O desafio do equilíbrio entre produzir alimentos e proteger o planeta!</p>
+    </header>
+
+    <main class="container">
+        <section class="placar">
+            <div class="status-box">
+                <h3>🚀 Produção Agrícola</h3>
+                <div class="barra-progresso"><div id="barra-producao"></div></div>
+                <span id="txt-producao">50%</span>
+            </div>
+            
+            <div class="status-box">
+                <h3>🌳 Saúde Ambiental</h3>
+                <div class="barra-progresso"><div id="barra-ambiente"></div></div>
+                <span id="txt-ambiente">50%</span>
+            </div>
+        </section>
+
+        <section class="tela-jogo">
+            <div id="caixa-evento">
+                <h2 id="titulo-evento">Preparando as Terras...</h2>
+                <p id="desc-evento">Sua missão é gerenciar a fazenda tomando decisões sustentáveis. Mantenha os dois indicadores altos!</p>
+            </div>
+
+            <div class="botoes-decisao">
+                <button id="btn-opcao1" onclick="escolherOpcao(1)">Opção A</button>
+                <button id="btn-opcao2" onclick="escolherOpcao(2)">Opção B</button>
+            </div>
+        </section>
+
+        <section class="feedback">
+            <p id="mensagem-resultado">Tome sua primeira decisão para iniciar o ano agrícola!</p>
+            <button id="btn-reiniciar" style="display:none;" onclick="reiniciarJogo()">Reiniciar Simulação</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>Projeto Desenvolvido para o Programa Agrinho - Tecnologia e Consciência Ambiental</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f7f5;
+    color: #2e3d30;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background-color: #2e7d32;
+    color: white;
+    text-align: center;
+    padding: 2rem 1rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.container {
+    flex: 1;
+    max-width: 800px;
+    width: 100%;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* Placar de Barras de Indicadores */
+.placar {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.status-box {
+    background: white;
+    flex: 1;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    text-align: center;
+    border: 1px solid #c8e6c9;
+}
+
+.barra-progresso {
+    background-color: #e0e0e0;
+    border-radius: 10px;
+    height: 20px;
+    margin: 10px 0;
+    overflow: hidden;
+}
+
+#barra-producao {
+    background-color: #f57c00;
+    height: 100%;
+    width: 50%;
+    transition: width 0.5s ease;
+}
+
+#barra-ambiente {
+    background-color: #4caf50;
+    height: 100%;
+    width: 50%;
+    transition: width 0.5s ease;
+}
+
+/* Área de Decisões do Jogo */
+.tela-jogo {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    text-align: center;
+    border-top: 5px solid #2e7d32;
+}
+
+#caixa-evento h2 {
+    color: #1b5e20;
+    margin-bottom: 1rem;
+}
+
+#desc-evento {
+    font-size: 1.1rem;
+    color: #4e5d4f;
+    margin-bottom: 2rem;
+    min-height: 60px;
+}
+
+.botoes-decisao {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+button {
+    background-color: #2e7d32;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+button:hover {
+    background-color: #1b5e20;
+    transform: translateY(-2px);
+}
+
+#btn-reiniciar {
+    background-color: #d32f2f;
+    color: white;
+    margin: 1rem auto 0 auto;
+    display: block;
+}
+
+#btn-reiniciar:hover {
+    background-color: #b71c1c;
+}
+
+.feedback {
+    margin-top: 1.5
+
+let producao = 50;
+let ambiente = 50;
+let eventoAtual = 0;
+
+// Lista de dilemas do cenário agrícola e ambiental
+const eventos = [
+    {
+        titulo: "🚜 Preparo do Solo",
+        descricao: "Chegou o momento do plantio da nova safra. Qual método de manejo você adotará?",
+        opcao1: {
+            text: "Arar a terra de forma convencional (Mais rápido e menor custo inicial)",
+            prod: 15, amb: -15,
+            feedback: "A produção respondeu rápido, mas o solo desprotegido sofreu com erosão na primeira chuva."
+        },
+        opcao2: {
+            text: "Implementar o Sistema de Plantio Direto sobre a palhada anterior",
+            prod: 10, amb: 20,
+            feedback: "Excelente! O solo manteve a umidade, a biologia da terra agradeceu e evitou o desgaste orgânico."
+        }
+    },
+    {
+        titulo: "🐛 Controle de Pragas",
+        descricao: "Insetos prejudiciais surgiram em uma densidade preocupante na lavoura. Como resolver?",
+        opcao1: {
+            text: "Aplicar defensivos químicos tradicionais de forma intensiva em toda a área",
+            prod: 20, amb: -25,
+            feedback: "As pragas foram eliminadas de imediato, mas polinizadores e inimigos naturais também sumiram."
+        },
+        opcao2: {
+            text: "Utilizar o Manejo Integrado de Pragas (MIP) com monitoramento e defensivos biológicos",
+            prod: 15, amb: 15,
+            feedback: "Tecnologia e equilíbrio! Você controlou o prejuízo protegendo a fauna útil do ecossistema."
+        }
+    },
+    {
+        titulo: "💧 Gestão de Recursos Hídricos",
+        descricao: "O período de estiagem começou e a lavoura precisa de água. Como gerenciar a irrigação?",
+        opcao1: {
+            text: "Ativar irrigação por inundação contínua usando recursos hídricos locais",
+            prod: 20, amb: -20,
+            feedback: "As plantas receberam água de sobra, mas houve grande desperdício hídrico e lixiviação do solo."
+        },
+        opcao2: {
+            text: "Instalar um sistema de irrigação inteligente por gotejamento com sensores de solo",
+            prod: 25, amb: 15,
+            feedback: "Inovação eficiente! A água foi direto na raiz sem desperdício, otimizando o desenvolvimento."
+        }
+    },
+    {
+        titulo: "🌳 Preservação e Código Florestal",
+        descricao: "A propriedade possui uma área de vegetação nativa que pode ser alterada. O que fazer?",
+        opcao1: {
+            text: "Reduzir a mata nativa até o limite mínimo para expandir a área de plantio mecanizado",
+            prod: 20, amb: -30,
+            feedback: "
